@@ -38,11 +38,11 @@ jobs:
           gradle-version: '9.3.1'
 
       - name: Build Debug APK
-        run: gradle --no-daemon -Pksp.use.worker.api=false assembleDebug
+        run: gradle --no-daemon --stacktrace -Djava.awt.headless=true -Pksp.useKSP2=false -Pksp.use.worker.api=false assembleDebug
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: busyazi-debug-apk
+          name: BusGpsTracker-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
